@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "mechanicstraining",
+	"version": "${version}",
+	"name": "Mechanics Training",
+	"description": "Measures your PvP mechanics in ticks and tracks your progress over time.",
+	"authors": ["DerDerNichtsKann"],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/mechanicstraining/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["ch.scrims.MechanicsTraining"],
+		"modmenu": ["ch.scrims.ModMenuIntegration"]
+	},
+	"mixins": ["mechanicstraining.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "${minecraft}",
+		"java": ">=${java}",
+		"fabric-api": "*"
+	},
+	"recommends": {
+		"modmenu": "*"
+	}
+}

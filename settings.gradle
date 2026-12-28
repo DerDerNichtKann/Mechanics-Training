@@ -1,0 +1,16 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		gradlePluginPortal()
+	}
+}
+
+rootProject.name = 'MechanicsTraining'
+
+file('versions').listFiles().findAll { it.directory }.each {
+	include it.name
+	project(":${it.name}").projectDir = it
+}

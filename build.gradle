@@ -1,0 +1,39 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+	id 'java'
+}
+
+repositories {
+	mavenCentral()
+}
+
+sourceSets {
+	main.java.srcDirs = ['core/src/main/java']
+	test.java.srcDirs = ['core/src/test/java']
+}
+
+dependencies {
+	implementation 'com.google.code.gson:gson:2.11.0'
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 21
+	options.encoding = 'UTF-8'
+}
+
+test {
+	useJUnitPlatform()
+}
+
+subprojects {
+	apply from: rootProject.file('gradle/version.gradle')
+}
+
+tasks.register('buildAllJars') {
+	group = 'mechanics'
+	description = 'Builds every Minecraft version into dist/<version>/'
+	dependsOn 'test', subprojects.collect { "${it.path}:collectJars" }
+}

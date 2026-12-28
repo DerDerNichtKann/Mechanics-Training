@@ -1,0 +1,103 @@
+def mc = project.name
+def modern = !mc.startsWith('1.')
+def patch = modern ? 0 : (mc.tokenize('.').size() > 2 ? mc.tokenize('.')[2] as int : 0)
+def javaRelease = modern ? 25 : 21
+
+def minor = modern ? mc.tokenize('.')[1] as int : 0
+
+def variants = modern
+		? ['graphics/extractor',
+		   minor >= 4 ? 'hud/extractor' : 'hud/delta',
+		   minor >= 4 ? 'screen/graphics' : 'screen/extract',
+		   minor >= 3 ? 'keys/keyboard' : 'keys/modern',
+		   minor >= 4 ? 'sound/holder' : 'sound/event',
+		   minor >= 2 ? 'open/gui' : 'open/minecraft']
+		: ['graphics/legacy',
+		   'hud/legacy',
+		   patch >= 9 ? 'screen/events' : 'screen/classic',
+		   patch >= 11 ? 'keys/identifier' : patch >= 9 ? 'keys/category' : 'keys/string',
+		   'sound/event',
+		   'open/minecraft']
+
+apply plugin: modern ? 'net.fabricmc.fabric-loom' : 'net.fabricmc.fabric-loom-remap'
+
+version = "${rootProject.version}+${mc}"
+base.archivesName = 'mechanicstraining'
+
+repositories {
+	maven { url = 'https://maven.terraformersmc.com/releases/' }
+	exclusiveContent {
+		forRepository {
+			maven { url = 'https://api.modrinth.com/maven' }
+		}
+		filter { includeGroup 'maven.modrinth' }
+	}
+}
+
+configurations {
+	bundle { transitive = false }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${mc}"
+	def modCompile = modern ? 'implementation' : 'modImplementation'
+	def modOptional = modern ? 'compileOnly' : 'modCompileOnly'
+	if (!modern) {
+		mappings loom.officialMojangMappings()
+	}
+	add(modCompile, "net.fabricmc:fabric-loader:${rootProject.loader_version}")
+	add(modCompile, "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}")
+	add(modOptional, "com.terraformersmc:modmenu:${project.modmenu_version}") { transitive = false }
+
+	def modRuntime = modern ? 'localRuntime' : 'modLocalRuntime'
+	add(modRuntime, "maven.modrinth:modmenu:${project.modmenu_file}")
+	add(modRuntime, "maven.modrinth:placeholder-api:${project.placeholder_api_file}")
+
+	bundle "maven.modrinth:fabric-api:${project.fabric_api_file}"
+	bundle "maven.modrinth:modmenu:${project.modmenu_file}"
+	bundle "maven.modrinth:placeholder-api:${project.placeholder_api_file}"
+}
+
+sourceSets.main {
+	java.srcDirs = [rootProject.file('core/src/main/java'), rootProject.file('mod/java')] +
+			variants.collect { rootProject.file("compat/${it}") }
+	resources.srcDirs = [rootProject.file('mod/resources')]
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = javaRelease
+	options.encoding = 'UTF-8'
+}
+
+processResources {
+	def properties = [version: rootProject.version.toString(), minecraft: mc, java: javaRelease.toString()]
+	inputs.properties properties
+	filesMatching('fabric.mod.json') {
+		expand properties
+	}
+}
+
+jar {
+	from(rootProject.file('LICENSE')) {
+		rename { 'LICENSE_mechanicstraining' }
+	}
+}
+
+def bundleNames = [
+		(project.fabric_api_file): "fabric-api-${project.fabric_api_version}",
+		(project.modmenu_file): "modmenu-${project.modmenu_version}",
+		(project.placeholder_api_file): 'placeholder-api'
+]
+
+tasks.register('collectJars', Sync) {
+	group = 'mechanics'
+	description = "Puts the jars for Minecraft ${mc} into dist/${mc}/"
+	from tasks.named(modern ? 'jar' : 'remapJar')
+	from(configurations.bundle) {
+		rename { file ->
+			def entry = bundleNames.find { file.contains(it.key) }
+			entry ? "${entry.value}.jar" : file
+		}
+	}
+	into rootProject.file("dist/${mc}")
+}
