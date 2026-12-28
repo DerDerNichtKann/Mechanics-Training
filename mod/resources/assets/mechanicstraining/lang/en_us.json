@@ -107,5 +107,7 @@
 	"mechanicstraining.overview.chart": "Chart",
 	"mechanicstraining.chart.down_better": "Average of the last 10. Down = faster",
 	"mechanicstraining.setting.popup_success": "Popups on success",
-	"mechanicstraining.setting.popup_failure": "Popups on failure"
+	"mechanicstraining.setting.popup_failure": "Popups on failure",
+	"mechanicstraining.setting.language": "Language / Sprache",
+	"mechanicstraining.language.auto": "Automatic"
 }

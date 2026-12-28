@@ -523,6 +523,15 @@ public final class Dashboard {
 	}
 
 	private int settingsPage(int x, int y, int width) {
+		String language = switch (settings.language) {
+			case AUTO -> t("language.auto");
+			case DEUTSCH -> "Deutsch";
+			case ENGLISH -> "English";
+		};
+		y = option(x, y, width, t("setting.language"), language, () -> {
+			Settings.Language[] languages = Settings.Language.values();
+			settings.language = languages[(settings.language.ordinal() + 1) % languages.length];
+		});
 		y = toggle(x, y, width, t("setting.enabled"), null, settings.enabled, () -> settings.enabled = !settings.enabled);
 		y = toggle(x, y, width, t("setting.popup"), null, settings.popup, () -> settings.popup = !settings.popup);
 		y = toggle(x, y, width, t("setting.popup_success"), null, settings.popupSuccess, () -> settings.popupSuccess = !settings.popupSuccess);

@@ -2,6 +2,7 @@ package ch.scrims;
 
 import ch.scrims.compat.HudHook;
 import ch.scrims.compat.Keys;
+import ch.scrims.compat.OptionsButton;
 import ch.scrims.compat.Sounds;
 import ch.scrims.compat.ViewScreen;
 import ch.scrims.core.Attempt;
@@ -9,6 +10,7 @@ import ch.scrims.core.AttemptStore;
 import ch.scrims.core.Settings;
 import ch.scrims.core.ui.Popup;
 import ch.scrims.core.ui.Texts;
+import ch.scrims.core.ui.Translations;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -18,7 +20,7 @@ import net.minecraft.client.resources.language.I18n;
 import java.nio.file.Path;
 
 public class MechanicsTraining implements ClientModInitializer {
-	public static final Texts TEXTS = I18n::get;
+	public static final Texts TEXTS = new Translations(() -> MechanicsTraining.settings.language, I18n::get);
 
 	private static AttemptStore store;
 	private static Settings settings;
@@ -41,6 +43,7 @@ public class MechanicsTraining implements ClientModInitializer {
 				ViewScreen.open(null);
 			}
 		});
+		OptionsButton.register();
 		HudHook.register(canvas -> POPUP.render(canvas, settings, System.currentTimeMillis()));
 	}
 

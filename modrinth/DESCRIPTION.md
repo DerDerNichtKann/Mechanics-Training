@@ -38,7 +38,8 @@ Everything is stored locally on your computer and shared between all your game v
 
 ## Using it
 
-- Press **K** in game, or open it through **Mod Menu**
+- Press **K** in game, use the button in the Minecraft **Options** menu, or open it through **Mod Menu**
+- English and German, switchable in the settings
 - Switch the whole mod or single mechanics on and off
 - Hide popups completely, or only those for successful or failed attempts
 - Works in singleplayer and on servers, against real players
@@ -52,4 +53,4 @@ The mod only measures and displays. It does not click, aim or move for you. Chec
 
 ## Deutsch
 
-Mechanics Training misst deine PvP-Mechaniken in Ticks und zeigt dir direkt nach jedem Versuch, wie gut er im Vergleich zu deinem Median und Durchschnitt war. Die Statistik bleibt lokal auf deinem PC. Öffnen mit **K** oder über Mod Menu. Alles lässt sich einzeln an- und ausschalten.
+Mechanics Training misst deine PvP-Mechaniken in Ticks und zeigt dir direkt nach jedem Versuch, wie gut er im Vergleich zu deinem Median und Durchschnitt war. Die Statistik bleibt lokal auf deinem PC. Öffnen mit **K**, über den Knopf in den Minecraft-Optionen oder über Mod Menu. Sprache in den Einstellungen umstellbar. Alles lässt sich einzeln an- und ausschalten.

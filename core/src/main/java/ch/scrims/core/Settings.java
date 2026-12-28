@@ -16,6 +16,20 @@ public final class Settings {
 		TOP_LEFT, TOP_CENTER, TOP_RIGHT, MIDDLE_LEFT, MIDDLE_RIGHT, ABOVE_HOTBAR
 	}
 
+	public enum Language {
+		AUTO(null), DEUTSCH("de_de"), ENGLISH("en_us");
+
+		private final String file;
+
+		Language(String file) {
+			this.file = file;
+		}
+
+		public String file() {
+			return file;
+		}
+	}
+
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	public boolean enabled = true;
@@ -26,6 +40,7 @@ public final class Settings {
 	public boolean compact = false;
 	public int popupSeconds = 3;
 	public Position position = Position.MIDDLE_RIGHT;
+	public Language language = Language.AUTO;
 	public Set<String> disabled = new HashSet<>();
 
 	private transient Path file;
@@ -45,6 +60,9 @@ public final class Settings {
 		}
 		if (settings.position == null) {
 			settings.position = Position.MIDDLE_RIGHT;
+		}
+		if (settings.language == null) {
+			settings.language = Language.AUTO;
 		}
 		if (settings.disabled == null) {
 			settings.disabled = new HashSet<>();

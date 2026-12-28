@@ -107,5 +107,7 @@
 	"mechanicstraining.overview.chart": "Kurs",
 	"mechanicstraining.chart.down_better": "Schnitt der letzten 10. Runter = schneller",
 	"mechanicstraining.setting.popup_success": "Popups bei Erfolg",
-	"mechanicstraining.setting.popup_failure": "Popups bei Fehlversuch"
+	"mechanicstraining.setting.popup_failure": "Popups bei Fehlversuch",
+	"mechanicstraining.setting.language": "Sprache / Language",
+	"mechanicstraining.language.auto": "Automatisch"
 }
