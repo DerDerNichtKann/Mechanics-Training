@@ -90,6 +90,8 @@
 	"mechanicstraining.mechanic.totem_refill.desc": "Ticks from a totem pop until a new one is in your offhand.",
 	"mechanicstraining.mechanic.bucket_pickup": "Water pickup",
 	"mechanicstraining.mechanic.bucket_pickup.desc": "Ticks from placing water to scooping it up again.",
+	"mechanicstraining.mechanic.xbow_cart": "Crossbow cart",
+	"mechanicstraining.mechanic.xbow_cart.desc": "Ticks from placing the rail to the crossbow shot: rail, TNT minecart, fire, shot.",
 	"key.mechanicstraining.open": "Open Mechanics Training",
 	"key.category.mechanicstraining.main": "Mechanics Training",
 	"modmenu.descriptionTranslation.mechanicstraining": "Measures your PvP mechanics in ticks and tracks your progress.",

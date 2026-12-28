@@ -90,6 +90,8 @@
 	"mechanicstraining.mechanic.totem_refill.desc": "Ticks vom Totem-Pop bis wieder ein Totem in der Offhand ist.",
 	"mechanicstraining.mechanic.bucket_pickup": "Wasser aufheben",
 	"mechanicstraining.mechanic.bucket_pickup.desc": "Ticks vom Ausleeren bis zum Aufheben mit dem Eimer.",
+	"mechanicstraining.mechanic.xbow_cart": "X-Bow Cart",
+	"mechanicstraining.mechanic.xbow_cart.desc": "Ticks von der Schiene bis zum Armbrustschuss: Schiene, TNT-Lore, Feuer, Schuss.",
 	"key.mechanicstraining.open": "Mechanics Training öffnen",
 	"key.category.mechanicstraining.main": "Mechanics Training",
 	"modmenu.descriptionTranslation.mechanicstraining": "Misst deine PvP-Mechaniken in Ticks und zeigt deine Entwicklung.",

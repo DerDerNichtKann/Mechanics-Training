@@ -15,7 +15,8 @@ public enum Mechanic {
 	CRYSTAL_BREAK(Unit.TICKS),
 	ANCHOR(Unit.TICKS),
 	TOTEM_REFILL(Unit.TICKS),
-	BUCKET_PICKUP(Unit.TICKS);
+	BUCKET_PICKUP(Unit.TICKS),
+	XBOW_CART(Unit.TICKS);
 
 	public enum Unit {
 		TICKS, PERCENT

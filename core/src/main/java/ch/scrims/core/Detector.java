@@ -30,6 +30,9 @@ public final class Detector {
 	private boolean anchorCharged;
 	private long totemTick;
 	private long waterTick;
+	private long railTick;
+	private long cartTick;
+	private long igniteTick;
 
 	public Detector(Consumer<Attempt> sink, LongSupplier clock) {
 		this.sink = sink;
@@ -40,6 +43,7 @@ public final class Detector {
 	public void reset() {
 		swapTick = stunTick = windTick = pearlTick = glideEndTick = hurtTick = NONE;
 		wHitTick = wReleaseTick = sHitTick = obsidianTick = crystalTick = anchorTick = totemTick = waterTick = NONE;
+		railTick = cartTick = igniteTick = NONE;
 		anchorCharged = false;
 		blockingSince.clear();
 	}
@@ -122,12 +126,26 @@ public final class Detector {
 					waterTick = NONE;
 				}
 			}
+			case LOADED_CROSSBOW -> {
+				if (within(tick, cartTick, 60) && within(tick, igniteTick, 60)) {
+					emit(Mechanic.XBOW_CART, tick - railTick, tick - railTick <= 15);
+					railTick = cartTick = igniteTick = NONE;
+				}
+			}
 			default -> {
 			}
 		}
 	}
 
 	public void useBlock(long tick, Item item, Block block) {
+		if (item == Item.RAIL) {
+			railTick = tick;
+			cartTick = NONE;
+		} else if (item == Item.TNT_MINECART && within(tick, railTick, 60)) {
+			cartTick = tick;
+		} else if (item == Item.IGNITER || item == Item.LAVA_BUCKET) {
+			igniteTick = tick;
+		}
 		if (block == Block.ANCHOR) {
 			if (item == Item.GLOWSTONE) {
 				anchorCharged = within(tick, anchorTick, 60);

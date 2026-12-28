@@ -59,6 +59,24 @@ class DetectorTest {
 	}
 
 	@Test
+	void crossbowCartCountsFromRailToShot() {
+		detector.useBlock(1, Item.RAIL, Block.OTHER);
+		detector.useBlock(3, Item.TNT_MINECART, Block.OTHER);
+		detector.useBlock(5, Item.IGNITER, Block.OTHER);
+		detector.useItem(9, Item.LOADED_CROSSBOW);
+		assertEquals(8, only(Mechanic.XBOW_CART).value());
+		assertTrue(only(Mechanic.XBOW_CART).success());
+	}
+
+	@Test
+	void crossbowShotWithoutFireIsNoCart() {
+		detector.useBlock(1, Item.RAIL, Block.OTHER);
+		detector.useBlock(3, Item.TNT_MINECART, Block.OTHER);
+		detector.useItem(9, Item.LOADED_CROSSBOW);
+		assertTrue(attempts.isEmpty());
+	}
+
+	@Test
 	void wTapNeedsReleaseAndPress() {
 		detector.attack(10, new Hit(1, Item.OTHER, true, false, false, 0, 1, true, false));
 		detector.forward(12, false);

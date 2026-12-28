@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -200,6 +201,21 @@ public class Tracker {
 		}
 		if (stack.is(Items.WATER_BUCKET)) {
 			return Item.WATER_BUCKET;
+		}
+		if (stack.is(Items.LAVA_BUCKET)) {
+			return Item.LAVA_BUCKET;
+		}
+		if (stack.is(ItemTags.RAILS)) {
+			return Item.RAIL;
+		}
+		if (stack.is(Items.TNT_MINECART)) {
+			return Item.TNT_MINECART;
+		}
+		if (stack.is(Items.FLINT_AND_STEEL) || stack.is(Items.FIRE_CHARGE)) {
+			return Item.IGNITER;
+		}
+		if (stack.is(Items.CROSSBOW) && CrossbowItem.isCharged(stack)) {
+			return Item.LOADED_CROSSBOW;
 		}
 		return stack.is(Items.BUCKET) ? Item.EMPTY_BUCKET : Item.OTHER;
 	}

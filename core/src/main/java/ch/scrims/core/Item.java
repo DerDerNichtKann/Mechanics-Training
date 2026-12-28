@@ -12,7 +12,12 @@ public enum Item {
 	RESPAWN_ANCHOR,
 	GLOWSTONE,
 	WATER_BUCKET,
-	EMPTY_BUCKET;
+	EMPTY_BUCKET,
+	LAVA_BUCKET,
+	RAIL,
+	TNT_MINECART,
+	IGNITER,
+	LOADED_CROSSBOW;
 
 	public boolean isWeapon() {
 		return this == SWORD || this == AXE || this == MACE;

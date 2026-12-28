@@ -21,6 +21,7 @@ Landed a stun slam? You instantly see how many ticks it took, how that compares 
 | Anchor | ticks from placing to detonating |
 | Totem refill | ticks from pop to new offhand totem |
 | Water pickup | ticks from placing to scooping up |
+| Crossbow cart | ticks from placing the rail to the crossbow shot |
 
 ## Statistics
 
