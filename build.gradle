@@ -32,8 +32,17 @@ subprojects {
 	apply from: rootProject.file('gradle/version.gradle')
 }
 
+tasks.register('collectModJars', Sync) {
+	group = 'mechanics'
+	description = 'Puts the mod jar of every Minecraft version into dist/all/'
+	from subprojects.collect { "dist/${it.name}" }
+	include 'mechanicstraining-*.jar'
+	into 'dist/all'
+	mustRunAfter subprojects.collect { "${it.path}:collectJars" }
+}
+
 tasks.register('buildAllJars') {
 	group = 'mechanics'
 	description = 'Builds every Minecraft version into dist/<version>/'
-	dependsOn 'test', subprojects.collect { "${it.path}:collectJars" }
+	dependsOn 'test', 'collectModJars', subprojects.collect { "${it.path}:collectJars" }
 }
