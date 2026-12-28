@@ -76,7 +76,7 @@ public final class Popup {
 		};
 		for (Entry entry : entries) {
 			int height = height(entry);
-			Theme.card(canvas, x, y, width, height, Theme.PANEL);
+			Theme.card(canvas, x, y, width, height, Theme.withOpacity(Theme.PANEL, settings.popupOpacity));
 			canvas.fill(x, y + 1, x + 2, y + height - 1, entry.color());
 			canvas.text(entry.title(), x + 8, y + 5, Theme.TEXT);
 			canvas.text(entry.value(), x + width - 8 - canvas.textWidth(entry.value()), y + 5, entry.color());

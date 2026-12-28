@@ -41,6 +41,16 @@ public class ViewScreen extends Screen {
 	}
 
 	@Override
+	public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
+		return dashboard.drag(event.x());
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent event) {
+		return dashboard.release();
+	}
+
+	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double horizontal, double vertical) {
 		dashboard.scroll(mouseX, vertical);
 		return true;

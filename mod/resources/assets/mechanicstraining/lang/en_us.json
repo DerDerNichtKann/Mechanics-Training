@@ -104,6 +104,7 @@
 	"mechanicstraining.chart.down_better": "Average of the last 10. Down = faster",
 	"mechanicstraining.setting.popup_success": "Popups on success",
 	"mechanicstraining.setting.popup_failure": "Popups on failure",
+	"mechanicstraining.setting.opacity": "Popup background opacity",
 	"mechanicstraining.setting.language": "Language / Sprache",
 	"mechanicstraining.language.auto": "Automatic",
 	"mechanicstraining.setting.options_button": "Button in Minecraft options"

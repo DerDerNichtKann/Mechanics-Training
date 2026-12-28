@@ -17,6 +17,11 @@ public final class Theme {
 	private Theme() {
 	}
 
+	static int withOpacity(int color, int percent) {
+		int alpha = Math.clamp(percent, 0, 100) * 255 / 100;
+		return alpha << 24 | color & 0xFFFFFF;
+	}
+
 	static void card(Canvas canvas, int x, int y, int width, int height, int color) {
 		canvas.fill(x + 1, y, x + width - 1, y + 1, color);
 		canvas.fill(x, y + 1, x + width, y + height - 1, color);

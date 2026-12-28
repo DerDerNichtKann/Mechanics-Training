@@ -40,6 +40,7 @@ public final class Settings {
 	public boolean optionsButton = true;
 	public boolean compact = false;
 	public int popupSeconds = 3;
+	public int popupOpacity = 50;
 	public Position position = Position.MIDDLE_RIGHT;
 	public Language language = Language.AUTO;
 	public Set<String> disabled = new HashSet<>();

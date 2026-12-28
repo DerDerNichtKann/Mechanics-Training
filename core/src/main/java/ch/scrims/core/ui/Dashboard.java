@@ -50,6 +50,9 @@ public final class Dashboard {
 	private int maxScroll;
 	private int maxSidebarScroll;
 	private int sidebarRight;
+	private boolean draggingSlider;
+	private int trackLeft;
+	private int trackWidth;
 
 	private Canvas canvas;
 	private int mouseX;
@@ -110,6 +113,7 @@ public final class Dashboard {
 	}
 
 	public boolean click(double x, double y) {
+		mouseX = (int) x;
 		for (int i = areas.size() - 1; i >= 0; i--) {
 			Area area = areas.get(i);
 			if (area.contains(x, y)) {
@@ -118,6 +122,24 @@ public final class Dashboard {
 			}
 		}
 		return false;
+	}
+
+	public boolean drag(double x) {
+		if (!draggingSlider) {
+			return false;
+		}
+		int percent = (int) Math.round((x - trackLeft) * 100 / trackWidth);
+		settings.popupOpacity = Math.clamp(percent, 0, 100);
+		return true;
+	}
+
+	public boolean release() {
+		if (!draggingSlider) {
+			return false;
+		}
+		draggingSlider = false;
+		settings.save();
+		return true;
 	}
 
 	public void scroll(double x, double amount) {
@@ -550,6 +572,7 @@ public final class Dashboard {
 					case 5 -> 8;
 					default -> 2;
 				});
+		y = opacitySlider(x, y, width);
 		y += 6;
 		canvas.text(t("setting.mechanics"), x + 2, y, Theme.ACCENT);
 		y += 12;
@@ -578,6 +601,26 @@ public final class Dashboard {
 		area(x, y, width, height, () -> {
 			change.run();
 			settings.save();
+		});
+		return y + height + 2;
+	}
+
+	private int opacitySlider(int x, int y, int width) {
+		int height = 30;
+		boolean highlighted = draggingSlider || hovered(x, y, width, height);
+		Theme.card(canvas, x, y, width, height, highlighted ? Theme.CARD_HOVER : Theme.CARD);
+		String value = settings.popupOpacity + " %";
+		canvas.text(Theme.fit(canvas, t("setting.opacity"), width - canvas.textWidth(value) - 18), x + 6, y + 5, Theme.TEXT);
+		canvas.text(value, x + width - 6 - canvas.textWidth(value), y + 5, Theme.ACCENT);
+		trackLeft = x + 10;
+		trackWidth = Math.max(1, width - 20);
+		int knob = trackLeft + trackWidth * Math.clamp(settings.popupOpacity, 0, 100) / 100;
+		canvas.fill(trackLeft, y + 20, trackLeft + trackWidth, y + 23, Theme.BORDER);
+		canvas.fill(trackLeft, y + 20, knob, y + 23, Theme.ACCENT);
+		Theme.card(canvas, knob - 3, y + 17, 7, 9, Theme.TEXT);
+		area(x, y, width, height, () -> {
+			draggingSlider = true;
+			drag(mouseX);
 		});
 		return y + height + 2;
 	}

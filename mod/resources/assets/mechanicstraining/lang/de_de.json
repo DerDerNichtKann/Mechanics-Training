@@ -104,6 +104,7 @@
 	"mechanicstraining.chart.down_better": "Schnitt der letzten 10. Runter = schneller",
 	"mechanicstraining.setting.popup_success": "Popups bei Erfolg",
 	"mechanicstraining.setting.popup_failure": "Popups bei Fehlversuch",
+	"mechanicstraining.setting.opacity": "Popup-Hintergrund Deckkraft",
 	"mechanicstraining.setting.language": "Sprache / Language",
 	"mechanicstraining.language.auto": "Automatisch",
 	"mechanicstraining.setting.options_button": "Knopf in den Minecraft-Optionen"
