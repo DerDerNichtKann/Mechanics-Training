@@ -20,6 +20,9 @@ public final class Popup {
 	private final List<Entry> entries = new ArrayList<>();
 
 	public void show(Texts texts, Settings settings, Attempt attempt, List<Attempt> history, long now) {
+		if (!settings.showsPopup(attempt.success())) {
+			return;
+		}
 		Mechanic mechanic = attempt.mechanic();
 		boolean lower = mechanic.lowerIsBetter();
 		Summary all = Summary.of(history, lower);

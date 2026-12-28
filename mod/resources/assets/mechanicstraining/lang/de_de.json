@@ -45,7 +45,7 @@
 	"mechanicstraining.reset": "Mechanik zurücksetzen",
 	"mechanicstraining.reset.confirm": "Wirklich löschen?",
 	"mechanicstraining.setting.enabled": "Mod aktiv",
-	"mechanicstraining.setting.popup": "Anzeige nach jedem Versuch",
+	"mechanicstraining.setting.popup": "Popups anzeigen",
 	"mechanicstraining.setting.compact": "Kompakte Anzeige",
 	"mechanicstraining.setting.sound": "Ton bei Erfolg",
 	"mechanicstraining.setting.position": "Position der Anzeige",
@@ -105,5 +105,7 @@
 	"mechanicstraining.chart.tooltip.count": "%s Versuche",
 	"mechanicstraining.chart.tooltip.best": "Bester %s",
 	"mechanicstraining.overview.chart": "Kurs",
-	"mechanicstraining.chart.down_better": "Schnitt der letzten 10. Runter = schneller"
+	"mechanicstraining.chart.down_better": "Schnitt der letzten 10. Runter = schneller",
+	"mechanicstraining.setting.popup_success": "Popups bei Erfolg",
+	"mechanicstraining.setting.popup_failure": "Popups bei Fehlversuch"
 }

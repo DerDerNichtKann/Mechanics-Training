@@ -525,6 +525,8 @@ public final class Dashboard {
 	private int settingsPage(int x, int y, int width) {
 		y = toggle(x, y, width, t("setting.enabled"), null, settings.enabled, () -> settings.enabled = !settings.enabled);
 		y = toggle(x, y, width, t("setting.popup"), null, settings.popup, () -> settings.popup = !settings.popup);
+		y = toggle(x, y, width, t("setting.popup_success"), null, settings.popupSuccess, () -> settings.popupSuccess = !settings.popupSuccess);
+		y = toggle(x, y, width, t("setting.popup_failure"), null, settings.popupFailure, () -> settings.popupFailure = !settings.popupFailure);
 		y = toggle(x, y, width, t("setting.compact"), null, settings.compact, () -> settings.compact = !settings.compact);
 		y = toggle(x, y, width, t("setting.sound"), null, settings.sound, () -> settings.sound = !settings.sound);
 		y = option(x, y, width, t("setting.position"), t("position." + settings.position.name().toLowerCase()), () -> {

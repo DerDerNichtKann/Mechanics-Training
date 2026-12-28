@@ -45,7 +45,7 @@
 	"mechanicstraining.reset": "Reset mechanic",
 	"mechanicstraining.reset.confirm": "Really delete?",
 	"mechanicstraining.setting.enabled": "Mod enabled",
-	"mechanicstraining.setting.popup": "Popup after each attempt",
+	"mechanicstraining.setting.popup": "Show popups",
 	"mechanicstraining.setting.compact": "Compact popup",
 	"mechanicstraining.setting.sound": "Sound on success",
 	"mechanicstraining.setting.position": "Popup position",
@@ -105,5 +105,7 @@
 	"mechanicstraining.chart.tooltip.count": "%s attempts",
 	"mechanicstraining.chart.tooltip.best": "Best %s",
 	"mechanicstraining.overview.chart": "Chart",
-	"mechanicstraining.chart.down_better": "Average of the last 10. Down = faster"
+	"mechanicstraining.chart.down_better": "Average of the last 10. Down = faster",
+	"mechanicstraining.setting.popup_success": "Popups on success",
+	"mechanicstraining.setting.popup_failure": "Popups on failure"
 }

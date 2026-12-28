@@ -40,6 +40,8 @@ Everything is stored locally on your computer and shared between all your game v
 
 - Press **K** in game, or open it through **Mod Menu**
 - Switch the whole mod or single mechanics on and off
+- Hide popups completely, or only those for successful or failed attempts
+- Works in singleplayer and on servers, against real players
 - Choose position and duration of the popup, compact mode and a success sound
 
 The mod only measures and displays. It does not click, aim or move for you. Check the rules of the server you play on.
