@@ -95,9 +95,6 @@ public final class Detector {
 
 	private void maceHit(long tick, double fall) {
 		boolean smashed = fall > SMASH_HEIGHT;
-		if (fall > 0) {
-			emit(Mechanic.MACE_SMASH, Math.round(fall * 10) / 10.0, smashed);
-		}
 		if (within(tick, windTick, 60)) {
 			emit(Mechanic.WIND_SMASH, tick - windTick, smashed);
 			windTick = NONE;

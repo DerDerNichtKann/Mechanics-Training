@@ -4,7 +4,6 @@ public enum Mechanic {
 	STUN_SLAM(Unit.TICKS),
 	SHIELD_BREAK(Unit.TICKS),
 	ATTRIBUTE_SWAP(Unit.TICKS),
-	MACE_SMASH(Unit.BLOCKS),
 	WIND_SMASH(Unit.TICKS),
 	ELYTRA_SMASH(Unit.TICKS),
 	PEARL_CATCH(Unit.TICKS),
@@ -19,7 +18,7 @@ public enum Mechanic {
 	BUCKET_PICKUP(Unit.TICKS);
 
 	public enum Unit {
-		TICKS, BLOCKS, PERCENT
+		TICKS, PERCENT
 	}
 
 	private final Unit unit;

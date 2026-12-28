@@ -24,7 +24,6 @@ public final class Format {
 		}
 		return switch (mechanic.unit()) {
 			case TICKS -> texts.get(value == 1 ? "mechanicstraining.unit.tick" : "mechanicstraining.unit.ticks", number(value));
-			case BLOCKS -> texts.get("mechanicstraining.unit.blocks", number(value));
 			case PERCENT -> number(value) + "%";
 		};
 	}

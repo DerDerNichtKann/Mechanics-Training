@@ -11,7 +11,6 @@ Landed a stun slam? You instantly see how many ticks it took, how that compares 
 | Stun slam | ticks between the axe hit and the mace hit |
 | Shield reaction | ticks from the enemy raising a shield to your axe hit |
 | Attribute swap | ticks between weapon switch and hit |
-| Mace smash | fall height on the hit |
 | Wind charge smash | ticks from wind charge to mace hit |
 | Elytra smash | ticks from chestplate swap to mace hit |
 | Pearl catch | ticks between ender pearl and wind charge |
