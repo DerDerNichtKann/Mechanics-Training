@@ -538,6 +538,7 @@ public final class Dashboard {
 		y = toggle(x, y, width, t("setting.popup_failure"), null, settings.popupFailure, () -> settings.popupFailure = !settings.popupFailure);
 		y = toggle(x, y, width, t("setting.compact"), null, settings.compact, () -> settings.compact = !settings.compact);
 		y = toggle(x, y, width, t("setting.sound"), null, settings.sound, () -> settings.sound = !settings.sound);
+		y = toggle(x, y, width, t("setting.options_button"), null, settings.optionsButton, () -> settings.optionsButton = !settings.optionsButton);
 		y = option(x, y, width, t("setting.position"), t("position." + settings.position.name().toLowerCase()), () -> {
 			Settings.Position[] positions = Settings.Position.values();
 			settings.position = positions[(settings.position.ordinal() + 1) % positions.length];

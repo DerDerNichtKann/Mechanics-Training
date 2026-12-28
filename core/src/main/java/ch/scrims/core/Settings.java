@@ -37,6 +37,7 @@ public final class Settings {
 	public boolean popupSuccess = true;
 	public boolean popupFailure = true;
 	public boolean sound = false;
+	public boolean optionsButton = true;
 	public boolean compact = false;
 	public int popupSeconds = 3;
 	public Position position = Position.MIDDLE_RIGHT;
